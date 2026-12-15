@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Qanita Binte Younas — Portfolio
 
-## Getting Started
-
-First, run the development server:
+Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · lucide-react
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Updating content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All copy lives in `src/data/site.ts`: profile, links, experience, projects, skills and services.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Email**: set `profile.email` (currently a placeholder).
+- **LinkedIn**: set `profile.linkedin` to your profile URL.
+- **Resume**: add your CV as `public/resume.pdf`, then set `profile.resumeAvailable = true`.
+  Until then the buttons read "Resume on request" and link to the contact section.
+- **Domain**: set `profile.siteUrl` once deployed. It's used for SEO, the sitemap and Open Graph.
+- **Project screenshots**: in `public/projects/`, captured from the live sites. Replace them with any PNG/JPG at roughly 1440×900.
+- **Fleet project**: confidential, so it uses an abstract illustration (`src/components/FleetVisual.tsx`) instead of a screenshot.
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/app/            layout (fonts, metadata, JSON-LD), page, icon, OG image, robots, sitemap
+src/components/     Navbar, Hero, About, Experience, Projects, TechStack, Services, Contact, Footer
+src/data/site.ts    content
+```
+# portfolio
