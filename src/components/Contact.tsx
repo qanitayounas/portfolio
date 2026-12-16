@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { profile } from "@/data/site";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { Reveal } from "./Reveal";
@@ -7,8 +7,12 @@ import { CopyEmail } from "./CopyEmail";
 
 export function Contact() {
   const channels = [
-    { label: "LinkedIn", value: "Connect with me", href: profile.linkedin, Icon: LinkedInIcon },
-    { label: "GitHub", value: "github.com/qanitayounas", href: profile.github, Icon: GitHubIcon },
+    { label: "Email", value: profile.email, href: `mailto:${profile.email}`, Icon: Mail, external: false },
+    ...(profile.phone
+      ? [{ label: "Phone / WhatsApp", value: profile.phone, href: `tel:${profile.phone.replace(/[^+\d]/g, "")}`, Icon: Phone, external: false }]
+      : []),
+    { label: "LinkedIn", value: "Connect with me", href: profile.linkedin, Icon: LinkedInIcon, external: true },
+    { label: "GitHub", value: "github.com/qanitayounas", href: profile.github, Icon: GitHubIcon, external: true },
   ];
 
   return (
@@ -65,24 +69,23 @@ export function Contact() {
                 {profile.availability}
               </div>
               <ul className="stagger">
-                {channels.map(({ label, value, href, Icon }) => (
+                {channels.map(({ label, value, href, Icon, external }) => (
                   <li key={label} className="border-b border-white/10 last:border-b-0">
                     <a
                       href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-white/[0.04]"
                     >
                       <Icon className="size-5 text-white/70" />
-                      <span className="flex-1">
+                      <span className="min-w-0 flex-1">
                         <span className="block text-sm font-medium">{label}</span>
-                        <span className="block text-sm text-white/50">{value}</span>
+                        <span className="block truncate text-sm text-white/50">{value}</span>
                       </span>
                       <ArrowUpRight
                         className="size-4 text-white/40 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
                         aria-hidden="true"
                       />
-                      <span className="sr-only">(opens in a new tab)</span>
+                      {external ? <span className="sr-only">(opens in a new tab)</span> : null}
                     </a>
                   </li>
                 ))}

@@ -11,8 +11,9 @@ export const profile = {
   stackLine: "React.js · Next.js · TypeScript · Node.js",
   location: "Pakistan",
   availability: "Available for international remote roles",
-  // TODO: replace with your real address — used by the Contact section and footer.
-  email: "hello@example.com",
+  email: "qanitayounas973@gmail.com",
+  // International format, e.g. "+92 300 1234567". Leave empty to hide the phone link.
+  phone: "",
   github: "https://github.com/qanitayounas",
   linkedin: "https://www.linkedin.com/",
   // Add your CV as /public/resume.pdf, then set resumeAvailable to true.
@@ -48,13 +49,15 @@ export const experience: Role[] = [
     mode: "Remote · Dubai, UAE",
     current: true,
     summary:
-      "Building a fleet management and vehicle tracking platform used for day-to-day fleet operations.",
+      "Building a fleet management and vehicle tracking platform, plus the automation and AI workflows around it.",
     points: [
       "Develop responsive dashboards and interactive components for vehicle monitoring and live tracking.",
+      "Build parsers that turn raw incoming data into structured records the platform can use.",
+      "Build workflow automations and agentic AI workflows that take repetitive operational tasks off the team.",
       "Integrate backend APIs into data-driven views for reporting and fleet analytics.",
       "Turn real product requirements into usable interfaces and iterate on usability with the team.",
     ],
-    tags: ["React", "TypeScript", "REST APIs", "Dashboards"],
+    tags: ["React", "TypeScript", "REST APIs", "Parsers", "Automation", "Agentic AI"],
   },
   {
     company: "DevEntia Tech",
@@ -105,13 +108,13 @@ export const projects: Project[] = [
     name: "Fleet Management Platform",
     kind: "Professional work · BoxTech",
     description:
-      "A fleet management and vehicle tracking platform: monitoring, live tracking views, reports and operational insights for fleet teams.",
+      "A fleet management and vehicle tracking platform: monitoring, live tracking views, reports and operational insights for fleet teams, backed by data parsers and automated workflows.",
     highlights: [
       "Vehicle monitoring & tracking interfaces",
       "Reporting and fleet analytics dashboards",
-      "API-driven, data-heavy UI",
+      "Data parsers, workflow automation & agentic AI",
     ],
-    tech: ["React", "TypeScript", "JavaScript", "Node.js", "REST APIs"],
+    tech: ["React", "TypeScript", "JavaScript", "Node.js", "REST APIs", "AI agents"],
     confidential: true,
   },
   {
@@ -174,7 +177,7 @@ export const skillGroups = [
   {
     title: "Backend",
     note: "APIs & services",
-    items: ["Node.js", "Express.js", "REST APIs", "Auth & Authorization", "JWT", "OAuth", "Socket.IO"],
+    items: ["Node.js", "Express.js", "REST APIs", "Data parsers", "Auth & Authorization", "JWT", "OAuth", "Socket.IO"],
   },
   {
     title: "Database",
@@ -188,8 +191,8 @@ export const skillGroups = [
   },
   {
     title: "AI & Automation",
-    note: "Currently exploring",
-    items: ["AI integrations", "Workflow automation", "API integrations", "AI agents"],
+    note: "Used at work",
+    items: ["Agentic AI workflows", "AI agents", "Workflow automation", "AI integrations", "API integrations"],
   },
 ] as const;
 
@@ -221,7 +224,7 @@ export const services = [
   },
   {
     title: "AI & Workflow Automation",
-    body: "Adding AI features and automating repetitive business workflows through integrations.",
+    body: "Building agentic AI workflows and automations that handle repetitive business tasks end to end.",
     icon: "sparkles",
   },
 ] as const;

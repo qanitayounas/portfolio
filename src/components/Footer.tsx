@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { profile } from "@/data/site";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 
@@ -13,6 +13,9 @@ export async function Footer() {
     { label: "GitHub", href: profile.github, Icon: GitHubIcon, external: true },
     { label: "LinkedIn", href: profile.linkedin, Icon: LinkedInIcon, external: true },
     { label: "Email", href: `mailto:${profile.email}`, Icon: Mail, external: false },
+    ...(profile.phone
+      ? [{ label: "Phone", href: `tel:${profile.phone.replace(/[^+\d]/g, "")}`, Icon: Phone, external: false }]
+      : []),
   ];
 
   return (

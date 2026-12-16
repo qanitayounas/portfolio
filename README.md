@@ -12,7 +12,7 @@ npm run build   # production build
 
 All copy lives in `src/data/site.ts`: profile, links, experience, projects, skills and services.
 
-- **Email**: set `profile.email` (currently a placeholder).
+- **Phone**: set `profile.phone` (e.g. "+92 300 1234567"). The phone link stays hidden while it is empty.
 - **LinkedIn**: set `profile.linkedin` to your profile URL.
 - **Resume**: add your CV as `public/resume.pdf`, then set `profile.resumeAvailable = true`.
   Until then the buttons read "Resume on request" and link to the contact section.

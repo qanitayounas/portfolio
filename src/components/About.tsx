@@ -3,9 +3,9 @@ import { Reveal } from "./Reveal";
 
 const facts = [
   { label: "Currently", value: "Full Stack Engineer at BoxTech" },
-  { label: "Working on", value: "Fleet management & vehicle tracking" },
+  { label: "Working on", value: "Fleet platform, parsers & automation" },
   { label: "Strongest in", value: "React, Next.js & TypeScript UIs" },
-  { label: "Exploring", value: "AI agents & workflow automation" },
+  { label: "Also building", value: "Agentic AI & workflow automation" },
 ];
 
 export function About() {
