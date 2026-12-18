@@ -23,9 +23,9 @@ export const profile = {
 };
 
 export const navLinks = [
+  { label: "Work", href: "#projects" },
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ] as const;
@@ -133,22 +133,6 @@ export const projects: Project[] = [
     imageAlt: "Ninja CRM sign-in screen with the headline 'Convert leads into clients'",
     live: "https://ninja-crm-psi.vercel.app/",
     github: "https://github.com/qanitayounas/ninja-crm",
-  },
-  {
-    slug: "legacy",
-    name: "Legacy Code Vault",
-    kind: "Product website",
-    description:
-      "A website for a digital legacy platform where people preserve memories, documents and video messages for future generations. Editorial layout, product walkthrough and pricing.",
-    highlights: [
-      "Editorial, serif-led visual design",
-      "Feature, walkthrough and pricing sections",
-      "Fully responsive multi-section layout",
-    ],
-    tech: ["Next.js", "React", "App Router", "Vercel"],
-    image: "/projects/legacy.png",
-    imageAlt: "Legacy Code Vault homepage hero reading 'Your Legacy, Preserved for Eternity'",
-    live: "https://legacy-app-swart.vercel.app/",
   },
   {
     slug: "diodona",

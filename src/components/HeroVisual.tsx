@@ -40,6 +40,9 @@ const lines: ReactNode[] = [
   </>,
   <>{"  },"}</>,
   <>
+    {"  "}workflow: [<S>&quot;Claude Code&quot;</S>, <S>&quot;human review&quot;</S>],
+  </>,
+  <>
     {"  "}remote: <K>true</K>,
   </>,
   <>

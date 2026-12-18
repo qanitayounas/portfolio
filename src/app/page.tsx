@@ -17,9 +17,9 @@ export default function Home() {
       <main id="main">
         <Hero />
         <TechMarquee />
+        <Projects />
         <About />
         <Experience />
-        <Projects />
         <TechStack />
         <Services />
         <Contact />

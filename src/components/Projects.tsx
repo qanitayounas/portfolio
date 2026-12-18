@@ -133,38 +133,13 @@ function WideCard({ project, index, flip }: { project: Project; index: number; f
   );
 }
 
-function CompactCard({ project, index, delay }: { project: Project; index: number; delay: number }) {
-  return (
-    <Reveal
-      as="article"
-      delay={delay}
-      className="spotlight group flex flex-col overflow-hidden rounded-3xl border border-line bg-card transition-shadow duration-500 hover:shadow-[0_30px_70px_-40px_rgb(21_21_28/0.35)]"
-    >
-      <div className="border-b border-line bg-paper-2 p-4 sm:p-6">
-        <Reveal variant="clip" delay={delay + 150}>
-          <div data-tilt className="aspect-[1440/960] w-full overflow-hidden rounded-xl border border-line shadow-[0_24px_60px_-30px_rgb(21_21_28/0.35)]">
-            <Preview project={project} />
-          </div>
-        </Reveal>
-      </div>
-      <div className="flex flex-1 flex-col justify-between gap-8 p-7 sm:p-9">
-        <div>
-          <Meta project={project} index={index} />
-        </div>
-        <Actions project={project} />
-      </div>
-    </Reveal>
-  );
-}
-
 export function Projects() {
-  const [fleet, crm, ...rest] = projects;
   return (
     <section id="projects" aria-labelledby="projects-title" className="scroll-mt-20 border-t border-line py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           id="projects-title"
-          index="03"
+          index="01"
           eyebrow="Selected work"
           title={
             <>
@@ -175,13 +150,9 @@ export function Projects() {
         />
 
         <div className="space-y-6 sm:space-y-8">
-          <WideCard project={fleet} index={0} />
-          <WideCard project={crm} index={1} flip />
-          <div className="grid gap-6 sm:gap-8 md:grid-cols-2">
-            {rest.map((p, i) => (
-              <CompactCard key={p.slug} project={p} index={i + 2} delay={i * 100} />
-            ))}
-          </div>
+          {projects.map((p, i) => (
+            <WideCard key={p.slug} project={p} index={i} flip={i % 2 === 1} />
+          ))}
         </div>
 
         <Reveal className="mt-12 flex justify-center">

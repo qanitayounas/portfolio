@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, MapPin, Sparkles } from "lucide-react";
 import { profile } from "@/data/site";
 import { HeroVisual } from "./HeroVisual";
 
@@ -83,7 +83,17 @@ export function Hero() {
             </a>
           </div>
 
-          <div className="load-in mt-12 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-6" style={d(940)}>
+          <p className="load-in mt-8 flex max-w-xl items-start gap-3 text-sm leading-relaxed text-muted" style={d(900)}>
+            <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-accent-soft text-accent">
+              <Sparkles className="size-3.5" aria-hidden="true" />
+            </span>
+            <span>
+              <strong className="font-medium text-ink">AI-assisted, engineer-owned.</strong> I build with
+              Claude Code to move faster, and I review, understand and own every line I ship.
+            </span>
+          </p>
+
+          <div className="load-in mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-6" style={d(1000)}>
             <span className="inline-flex items-center gap-1.5 text-sm text-muted">
               <MapPin className="size-4" aria-hidden="true" />
               {profile.location} · UTC+5
@@ -93,7 +103,7 @@ export function Hero() {
                 <li
                   key={t}
                   className="load-in rounded-md border border-line bg-card/70 px-2 py-0.5 font-mono text-[11px] text-ink-2 transition-colors hover:border-accent/40 hover:text-accent"
-                  style={d(1000 + i * 50)}
+                  style={d(1060 + i * 50)}
                 >
                   {t}
                 </li>

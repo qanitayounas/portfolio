@@ -14,7 +14,7 @@ export function About() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           id="about-title"
-          index="01"
+          index="02"
           eyebrow="About"
           title={
             <>
